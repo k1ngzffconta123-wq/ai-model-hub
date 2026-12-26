@@ -1,0 +1,106 @@
+@layer utilities{.z-50{z-index:50}}
+@layer utilities{.size-7{width:calc(calc(4px*var(--spacing-density))*7);height:calc(calc(4px*var(--spacing-density))*7)}}
+@layer utilities{.w-\[400px\]{width:400px}}
+@layer utilities{.justify-between{justify-content:space-between}}
+@layer utilities{.gap-1{gap:var(--spacing-1)}}
+@layer utilities{.self-stretch{align-self:stretch}}
+@layer utilities{.ps-6{padding-inline-start:var(--spacing-6)}}
+@layer utilities{.pt-6{padding-top:var(--spacing-6)}}
+@layer utilities{.pb-2{padding-bottom:var(--spacing-2)}}
+@layer utilities{.pb-\[42px\]{padding-bottom:42px}}
+@layer utilities{.shadow-blur-elevation-03{--tw-shadow:0 1px 0 0 var(--tw-shadow-color,var(--fill-highlight)) inset,0 0 12px 0 var(--tw-shadow-color,#0000000a),0 12px 60px 0 var(--tw-shadow-color,#0000001f);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}}
+@layer utilities{.backdrop-blur-elevation-03{--tw-backdrop-blur:blur(60px);backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}}
+@layer utilities{.data-\[side\=top\]\:slide-in-from-bottom-2[data-side=top]{--tw-enter-translate-y:calc(2*var(--spacing))}}
+@layer utilities{.data-\[state\=open\]\:animate-in[data-state=open]{animation:enter var(--tw-animation-duration,var(--tw-duration,.15s)) var(--tw-ease,ease) var(--tw-animation-delay,0s) var(--tw-animation-iteration-count,1) var(--tw-animation-direction,normal) var(--tw-animation-fill-mode,none)}}
+@layer utilities{.data-\[state\=open\]\:fade-in-0[data-state=open]{--tw-enter-opacity:0}}
+@layer utilities{.data-\[state\=open\]\:zoom-in-95[data-state=open]{--tw-enter-scale:.95}}
+@layer utilities{.mx-2{margin-inline:var(--spacing-2)}}
+@layer utilities{.my-0\.5{margin-block:var(--spacing-0\.5)}}
+@layer utilities{.my-1\.5{margin-block:var(--spacing-1\.5)}}
+@layer utilities{.me-0\.5{margin-inline-end:var(--spacing-0\.5)}}
+@layer utilities{.mt-1{margin-top:var(--spacing-1)}}
+@layer utilities{.mb-2{margin-bottom:var(--spacing-2)}}
+@layer utilities{.h-\[0\.5px\]{height:.5px}}
+@layer utilities{.max-h-\(--radix-dropdown-menu-content-available-height\){max-height:var(--radix-dropdown-menu-content-available-height)}}
+@layer utilities{.min-h-6{min-height:var(--spacing-6)}}
+@layer utilities{.w-5{width:var(--spacing-5)}}
+@layer utilities{.min-w-56{min-width:calc(calc(4px*var(--spacing-density))*56)}}
+@layer utilities{.origin-\(--radix-dropdown-menu-content-transform-origin\){transform-origin:var(--radix-dropdown-menu-content-transform-origin)}}
+@layer utilities{.self-center{align-self:center}}
+@layer utilities{.overflow-x-hidden{overflow-x:hidden}}
+@layer utilities{.bg-fill-divider{background-color:var(--fill-divider)}}
+@layer utilities{.p-1\.5{padding:var(--spacing-1\.5)}}
+@layer utilities{.px-1{padding-inline:var(--spacing-1)}}
+@layer utilities{.ease-\[cubic-bezier\(0\.175\,0\.885\,0\.32\,1\.275\)\]{--tw-ease:cubic-bezier(.175,.885,.32,1.275);transition-timing-function:cubic-bezier(.175,.885,.32,1.275)}}
+@layer utilities{.focus-visible\:outline-none:focus-visible{--tw-outline-style:none;outline-style:none}}
+@layer utilities{@media (hover:none) or (pointer:coarse){.touch\:hidden{display:none}}}
+@layer utilities{.inset-y-1{inset-block:var(--spacing-1)}}
+@layer utilities{.start-1{inset-inline-start:var(--spacing-1)}}
+@layer utilities{.start-1\.5{inset-inline-start:var(--spacing-1\.5)}}
+@layer utilities{.start-\[10px\]{inset-inline-start:10px}}
+@layer utilities{.top-\[24px\]{top:24px}}
+@layer utilities{.mt-1\.5{margin-top:var(--spacing-1\.5)}}
+@layer utilities{.h-2{height:var(--spacing-2)}}
+@layer utilities{.h-3\.5{height:var(--spacing-3\.5)}}
+@layer utilities{.h-4{height:var(--spacing-4)}}
+@layer utilities{.h-7{height:calc(calc(4px*var(--spacing-density))*7)}}
+@layer utilities{.w-2{width:var(--spacing-2)}}
+@layer utilities{.w-3{width:var(--spacing-3)}}
+@layer utilities{.w-3\.5{width:var(--spacing-3\.5)}}
+@layer utilities{.w-8{width:var(--spacing-8)}}
+@layer utilities{.w-\[1px\]{width:1px}}
+@layer utilities{.w-px{width:1px}}
+@layer utilities{.max-w-\[120px\]{max-width:120px}}
+@layer utilities{.overscroll-contain{overscroll-behavior:contain}}
+@layer utilities{.rounded-1{border-radius:var(--radius-1)}}
+@layer utilities{.rounded-8{border-radius:var(--radius-8)}}
+@layer utilities{.border-\[1\.5px\]{border-style:var(--tw-border-style);border-width:1.5px}}
+@layer utilities{.bg-fill-primary-elevated{background-color:var(--fill-primary-elevated)}}
+@layer utilities{.p-1{padding:var(--spacing-1)}}
+@layer utilities{.ps-7{padding-inline-start:calc(calc(4px*var(--spacing-density))*7)}}
+@layer utilities{.pt-2{padding-top:var(--spacing-2)}}
+@layer utilities{.pb-1{padding-bottom:var(--spacing-1)}}
+@layer utilities{.text-body-emphasized{font-size:16px;line-height:var(--tw-leading,22px);font-weight:var(--tw-font-weight,600)}}
+@layer utilities{.leading-\[1\.6\]{--tw-leading:1.6;line-height:1.6}}
+@layer utilities{.whitespace-pre-wrap{white-space:pre-wrap}}
+@layer utilities{.no-underline{text-decoration-line:none}}
+@layer utilities{.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}}
+@layer utilities{@media (hover:hover){.hover\:bg-fill-secondary:hover{background-color:var(--fill-secondary)}}}
+@layer utilities{.active\:bg-fill-tertiary:active{background-color:var(--fill-tertiary)}}
+.prose a.no-underline,.prose a.no-underline:hover,.prose a.no-underline *,.prose a.no-underline:hover *{text-decoration:none}
+@layer utilities{.size-5{width:var(--spacing-5);height:var(--spacing-5)}}
+@layer sf-unselected{.sf-unselected{visibility:hidden!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;flex:0 0 0px!important;font-size:0!important;line-height:0!important}}
+@layer sf-unselected{svg.sf-unselected{display:block!important;visibility:visible!important}}
+.sf-unselected:not(#_):not(#_):not(#_){visibility:hidden!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;flex:0 0 0px!important;font-size:0!important;line-height:0!important}
+svg.sf-unselected:not(#_):not(#_):not(#_){display:block!important;visibility:visible!important}
+@layer utilities{.-z-10{z-index:calc(10*-1)}}
+@layer utilities{.mx-3{margin-inline:var(--spacing-3)}}
+@layer utilities{.-ms-2{margin-inline-start:calc(var(--spacing-2)*-1)}}
+@layer utilities{.h-6{height:var(--spacing-6)}}
+@layer utilities{.h-px{height:1px}}
+@layer utilities{.min-h-\[44px\]{min-height:44px}}
+@layer utilities{.w-6{width:var(--spacing-6)}}
+@layer utilities{.w-56{width:calc(calc(4px*var(--spacing-density))*56)}}
+@layer utilities{.min-w-\[500px\]{min-width:500px}}
+@layer utilities{.shrink-1{flex-shrink:1}}
+@layer utilities{.basis-full{flex-basis:100%}}
+@layer utilities{.rotate-180{rotate:180deg}}
+@layer utilities{:where(.space-y-3>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(var(--spacing-3)*var(--tw-space-y-reverse));margin-block-end:calc(var(--spacing-3)*calc(1 - var(--tw-space-y-reverse)))}}
+@layer utilities{.gap-x-0\.5{column-gap:var(--spacing-0\.5)}}
+@layer utilities{.gap-y-0\.5{row-gap:var(--spacing-0\.5)}}
+@layer utilities{.rounded-\[inherit\]{border-radius:inherit}}
+@layer utilities{.border-2{border-style:var(--tw-border-style);border-width:2px}}
+@layer utilities{.border-s{border-inline-start-style:var(--tw-border-style);border-inline-start-width:1px}}
+@layer utilities{.border-text-primary{border-color:var(--text-primary)}}
+@layer utilities{.bg-\(--dialog-fill\){background-color:var(--dialog-fill)}}
+@layer utilities{.bg-text-primary{background-color:var(--text-primary)}}
+@layer utilities{.ps-2{padding-inline-start:var(--spacing-2)}}
+@layer utilities{.pb-0{padding-bottom:0}}
+@layer utilities{.\[--dialog-fill\:var\(--fill-dialog\)\]{--dialog-fill:var(--fill-dialog)}}
+@layer utilities{.after\:rounded-8:after{content:var(--tw-content);border-radius:var(--radius-8)}}
+@layer utilities{@media (hover:hover){.hover\:bg-accent-surface-elevated:hover{background-color:var(--accent-surface-elevated)}}}
+@layer utilities{@media (min-width:768px) and (not (max-height:500px)),(min-width:1024px),(min-width:768px) and (pointer:fine),(min-width:768px) and (pointer:none){.md\:px-6{padding-inline:var(--spacing-6)}}}
+@layer utilities{@media (prefers-reduced-transparency:reduce){.reduced-blur\:backdrop-blur-none{--tw-backdrop-blur: ;backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}}}
+@layer utilities{@media (prefers-reduced-transparency:reduce){.reduced-blur\:\[--dialog-fill\:var\(--fill-dialog-reduced-blur\)\]{--dialog-fill:var(--fill-dialog-reduced-blur)}}}
+div:has(>[data-settings-interactive]:hover)>.settings-card-divider{opacity:0}
+div:has(>[data-settings-interactive]:hover)+div>.settings-card-divider{opacity:0}

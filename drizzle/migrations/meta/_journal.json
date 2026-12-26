@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798299072889,
+      "tag": "0000_create_assistent_user_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798299148024,
+      "tag": "0001_preserve_project_configuration_and_secure_message_moves",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+/* scoped copy of the <style> in the user's agente.html (selectors prefixed with .agb) */
+.agb{
+    --canvas:#1e1d1d; --pane:#282726; --input:#2f2e2d; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.17);
+    --tx:#f5f5f4; --tx2:#9e9e9e; --tx3:#6f6f6f; --hover:rgba(255,255,255,.07); --acc:#bdbdbd;
+    --bot:#2f5bff;               
+  }
+.agb *{box-sizing:border-box}
+.agb button,.agb input,.agb select,.agb textarea{font:inherit;color:inherit}
+.agb :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.agb .card{position:relative;width:min(440px,100%);max-height:min(780px,calc(100dvh - 48px));display:flex;flex-direction:column;background:var(--pane);border:1px solid var(--line2);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.agb .scroll{flex:1;min-height:0;overflow-y:auto;padding:30px 24px 10px;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.agb .x{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--tx2);cursor:pointer}
+.agb .x:hover{background:var(--hover);color:var(--tx)}
+.agb .preview{width:132px;height:132px;margin:0 auto;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.07),transparent 70%)}
+.agb .logo{width:104px;height:104px;display:block;color:var(--bot);transition:color .25s}
+.agb .logo .spin{transform-origin:362px 395px;animation:agb-spin 7s linear infinite}
+@keyframes agb-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.agb .logo .spin{animation:none}}
+.agb .name{width:100%;text-align:center;background:var(--input);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:500;font-size:16px;outline:none}
+.agb .name::placeholder{color:var(--tx3)}
+.agb .name:focus{border-color:var(--tx3)}
+.agb .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;justify-items:center}
+.agb .swatches button{width:36px;height:36px;border-radius:50%;border:3px solid var(--pane);box-shadow:0 0 0 1px var(--line2);cursor:pointer;padding:0;background:var(--c)}
+.agb .swatches button[aria-checked="true"]{box-shadow:0 0 0 2px var(--tx)}
+.agb .adv{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.agb .acc{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.agb .acc-h{display:flex;justify-content:space-between;align-items:center;width:100%;padding:13px 14px;background:none;border:0;cursor:pointer;text-align:left}
+.agb .acc-h span{display:flex;flex-direction:column;gap:2px}
+.agb .acc-h b{font-weight:500}
+.agb .acc-h small{color:var(--tx3);font-size:12px}
+.agb .acc-h svg{transition:transform .2s;color:var(--tx2)}
+.agb .acc.open .acc-h svg{transform:rotate(180deg)}
+.agb .acc-b{display:none;flex-direction:column;gap:14px;padding:4px 14px 16px}
+.agb .acc.open .acc-b{display:flex}
+.agb .f{display:flex;flex-direction:column;gap:7px}
+.agb .f>span{font-size:13px;font-weight:500}
+.agb .f small{color:var(--tx3);font-weight:400}
+.agb .f em{align-self:flex-end;font-style:normal;font-size:11.5px;color:var(--tx3)}
+.agb .acc-b input:not([type=range]),.agb .acc-b select,.agb .acc-b textarea{width:100%;background:var(--input);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.agb .acc-b textarea{resize:vertical;line-height:1.5}
+.agb input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;margin:0;padding:0!important;border:0!important;background:transparent;outline:none!important;cursor:pointer}
+.agb input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#bdbdbd var(--p,47%),rgba(255,255,255,.14) var(--p,47%))}
+.agb input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;border:0;background:#e6e6e6;transition:box-shadow .15s}
+.agb input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.14)}
+.agb input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:#bdbdbd}
+.agb input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:0;background:#e6e6e6}
+.agb input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(255,255,255,.22)}
+.agb input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(255,255,255,.22)}
+.agb .acc-b input:not([type=range]):focus,.agb .acc-b select:focus,.agb .acc-b textarea:focus{outline:none;border-color:rgba(255,255,255,.4)}
+.agb .seg{display:flex;padding:3px;border-radius:999px;background:var(--hover)}
+.agb .seg button{flex:1;border:0;background:none;padding:7px 12px;border-radius:999px;cursor:pointer;color:var(--tx2);font-size:13px}
+.agb .seg button[aria-checked="true"]{background:#f2f2f2;color:#111}
+.agb .row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.agb .row b{font-weight:500;display:block}
+.agb .row small{color:var(--tx2);font-size:12.5px}
+.agb .switch{width:42px;height:24px;border-radius:999px;border:0;background:rgba(255,255,255,.14);position:relative;cursor:pointer;padding:0;flex:none;transition:background .2s}
+.agb .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.agb .switch[aria-checked="true"]{background:#d6d6d6}
+.agb .switch[aria-checked="true"]::after{transform:translateX(18px);background:#1e1d1d}
+.agb .note{margin:0;font-size:12.5px;color:#d8b86a;background:rgba(216,184,106,.1);border:1px solid rgba(216,184,106,.3);border-radius:10px;padding:9px 12px;line-height:1.45}
+.agb code{font:11.5px ui-monospace,Menlo,monospace;background:#1b1a1a;padding:1px 5px;border-radius:4px}
+.agb [hidden]{display:none!important}
+.agb .foot{padding:12px 24px 20px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
+.agb .foot p{margin:0;text-align:center;font-size:12.5px;color:var(--tx2)}
+.agb .foot a{color:var(--tx)}
+.agb .create{height:44px;border-radius:999px;border:0;background:#f2f2f2;color:#111;font-weight:600;font-size:14px;cursor:pointer}
+.agb .create:hover:not(:disabled){opacity:.9}
+.agb .create:disabled{opacity:.35;cursor:not-allowed}
+.agb{position:relative;display:block}
+.agb .card{max-height:min(860px,calc(100dvh - 32px))}
+.agb .acc-b .ab__pre{margin:0}

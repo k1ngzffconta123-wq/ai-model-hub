@@ -1,23 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LegacyAssistant } from "@/components/LegacyAssistant";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "assistent — converse com IA" },
+      { name: "description", content: "Escolha um modelo, converse, crie agentes e organize projetos com sua conta Google." },
+      { property: "og:title", content: "assistent — converse com IA" },
+      { property: "og:description", content: "Seu assistente com modelos de IA, agentes, projetos e histórico na nuvem." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <LegacyAssistant />;
 }

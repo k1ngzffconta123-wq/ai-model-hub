@@ -1,0 +1,18 @@
+{
+  "source": "assistent-v2.zip",
+  "capabilities": [
+    {"capability":"application_code","source":"Static HTML/CSS/JavaScript application with 765-model catalog and modular chat UI","outcome":"migrate","status":"in_progress","next_action":"Recreate in the Lovable web app while preserving screens and behavior."},
+    {"capability":"schema","source":"No server schema; browser-local application state","outcome":"migrate","status":"pending","next_action":"Create Lovable Cloud tables for profiles, conversations, messages, projects and user settings."},
+    {"capability":"records","source":"No record export supplied","outcome":"migrate","status":"pending","next_action":"Request CSV or JSON exports if existing browser/server records need importing."},
+    {"capability":"auth_identities","source":"Local email profile and unconfigured social-provider redirects","outcome":"migrate","status":"pending","next_action":"Configure Google sign-in and per-user data isolation; do not add Lovable sign-in."},
+    {"capability":"authorization","source":"No server authorization","outcome":"migrate","status":"pending","next_action":"Add owner-only database policies and authenticated AI calls."},
+    {"capability":"uploaded_file_bytes","source":"Bundled interface images, logos and fonts","outcome":"migrate","status":"pending","next_action":"Preserve required source assets through Lovable asset storage or source-controlled source material."},
+    {"capability":"external_ai_provider","source":"Configurable backend endpoint, currently null","outcome":"migrate","status":"in_progress","next_action":"Route every selected catalog model to deepseek-v4.1-flash-free through the linked 100MilionSeek connection."},
+    {"capability":"public_endpoints","source":"None detected","outcome":"preserve","status":"verified","next_action":"None."},
+    {"capability":"callbacks_webhooks","source":"No production callbacks or webhooks detected","outcome":"migrate","status":"pending","next_action":"Add the Google OAuth callback through Lovable Cloud."},
+    {"capability":"schedules","source":"None detected","outcome":"preserve","status":"verified","next_action":"None."},
+    {"capability":"secrets","source":"No environment variables in archive; user supplied a provider API credential","outcome":"migrate","status":"verified","next_action":"Credential stored through the linked custom connector; never expose it to browser code."},
+    {"capability":"cutover","source":"Standalone static site","outcome":"migrate","status":"pending","next_action":"Publish only after user verification."},
+    {"capability":"verification","source":"Archive includes browser end-to-end checks","outcome":"migrate","status":"pending","next_action":"Exercise sign-in, model selection, AI response, persistence and authorization in the running app."}
+  ]
+}
