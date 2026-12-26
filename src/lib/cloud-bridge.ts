@@ -96,7 +96,7 @@ async function persist(state: LegacyState): Promise<void> {
 
   const agentIds = state.agents.map((agent) => agent.id);
   const agentDelete = supabase.from("agents").delete().eq("user_id", userId);
-  const agentDeleteResult = agentIds.length ? await agentDelete.not("external_id", "in", agentIds) : await agentDelete;
+  const agentDeleteResult = agentIds.length ? await agentDelete.not("external_id", "in", `(${agentIds.join(",")})`) : await agentDelete;
   if (agentDeleteResult.error) throw agentDeleteResult.error;
   if (state.agents.length) {
     const result = await supabase.from("agents").upsert(
@@ -124,7 +124,7 @@ async function persist(state: LegacyState): Promise<void> {
 
   const chatIds = state.chats.map((chat) => chat.id);
   const chatDelete = supabase.from("conversations").delete().eq("user_id", userId);
-  const chatDeleteResult = chatIds.length ? await chatDelete.not("external_id", "in", chatIds) : await chatDelete;
+  const chatDeleteResult = chatIds.length ? await chatDelete.not("external_id", "in", `(${chatIds.join(",")})`) : await chatDelete;
   if (chatDeleteResult.error) throw chatDeleteResult.error;
   if (state.chats.length) {
     const result = await supabase.from("conversations").upsert(
@@ -192,7 +192,7 @@ async function persist(state: LegacyState): Promise<void> {
   }));
   const usageIds = usageRows.map((event) => event.external_id);
   const usageDelete = supabase.from("usage_events").delete().eq("user_id", userId);
-  const usageDeleteResult = usageIds.length ? await usageDelete.not("external_id", "in", usageIds) : await usageDelete;
+  const usageDeleteResult = usageIds.length ? await usageDelete.not("external_id", "in", `(${usageIds.join(",")})`) : await usageDelete;
   if (usageDeleteResult.error) throw usageDeleteResult.error;
   if (usageRows.length) {
     const usageResult = await supabase.from("usage_events").upsert(usageRows, { onConflict: "user_id,external_id" });
