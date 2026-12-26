@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   // Library storage: IndexedDB when available (blobs do not fit localStorage); in-memory fallback is reported via AS.lib.persistent.
-  const DB = "assistent-lib", STORE = "items";
+  const DB = "Firework-lib", STORE = "items";
   const mem = new Map(); const urls = new Map();
   let db = null, persistent = false;
   const open = () => new Promise((res) => {

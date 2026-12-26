@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
-export async function authenticateChatRequest(request: Request): Promise<string | null> {
+export async function authenticatedClient(request: Request) {
   const authorization = request.headers.get("authorization");
   if (!authorization?.startsWith("Bearer ")) return null;
   const token = authorization.slice(7);
@@ -13,6 +13,12 @@ export async function authenticateChatRequest(request: Request): Promise<string 
     global: { headers: { Authorization: `Bearer ${token}` } },
     auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
   });
-  const { data, error } = await client.auth.getClaims(token);
-  return error || !data?.claims.sub ? null : data.claims.sub;
+  const { data, error } = await client.auth.getUser(token);
+  if (error || !data.user) return null;
+  const claims = await client.auth.getClaims(token);
+  return { client, user: data.user, sessionId: claims.data?.claims["session_id"] };
+}
+
+export async function authenticateChatRequest(request: Request): Promise<string | null> {
+  return (await authenticatedClient(request))?.user.id ?? null;
 }

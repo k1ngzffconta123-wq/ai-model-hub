@@ -79,6 +79,9 @@ export type CloudBridge = {
   hydrate: (localState: LegacyState) => Promise<LegacyState | null>;
   scheduleSave: (state: LegacyState) => void;
   getAccessToken: () => Promise<string | null>;
-  signInGoogle: () => Promise<string | null>;
+  sendEmailOtp: (email: string) => Promise<string | null>;
+  verifyEmailOtp: (email: string, code: string) => Promise<string | null>;
+  refreshReplies: () => Promise<void>;
+  isAdmin: () => Promise<boolean>;
   signOut: () => Promise<void>;
 };

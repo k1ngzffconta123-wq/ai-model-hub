@@ -15,6 +15,13 @@
       "when": 1798299148024,
       "tag": "0001_preserve_project_configuration_and_secure_message_moves",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798300697825,
+      "tag": "0002_firework_administration",
+      "breakpoints": true
     }
   ]
 }

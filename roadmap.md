@@ -1,7 +1,7 @@
 # Roadmap
 
-- [x] Importar e preservar a interface e o catálogo completo do assistente.
-- [x] Ativar o Lovable Cloud e criar dados privados por usuário.
-- [x] Ativar login com Google, sem opção de login com Lovable.
-- [x] Conectar todos os modelos do chat à API 100MilionSeek nesta fase.
-- [x] Verificar login, resposta de IA, persistência e funcionamento no navegador.
+- [ ] Renomear o aplicativo para Firework e marcar provedores sociais como indisponíveis.
+- [ ] Criar entrada por e-mail; código digitado aguarda cadastro e verificação do domínio próprio do proprietário.
+- [ ] Restringir administração à conta verificada e registrar acessos e consumo.
+- [ ] Disponibilizar históricos, agentes, planos, instruções globais e respostas administrativas identificadas.
+- [ ] Verificar permissões, testes e funcionamento no navegador.

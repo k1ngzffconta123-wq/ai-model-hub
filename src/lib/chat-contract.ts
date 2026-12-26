@@ -17,6 +17,7 @@ const attachmentSchema = z.object({
 
 export const chatRequestSchema = z.object({
   model: z.string().max(300),
+  mode: z.enum(["fast", "build", "auto", "expert", "heavy"]).default("fast"),
   modelName: z.string().max(300).optional(),
   system: z.string().max(200_000).default(""),
   messages: z.array(messageSchema).min(1).max(100),

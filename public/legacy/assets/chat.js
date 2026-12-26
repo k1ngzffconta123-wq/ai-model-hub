@@ -4,7 +4,7 @@
   const root = document.documentElement;
 
   AS.tr([
-    ["Nova conversa", "New chat", "Nueva conversación"], ["Pergunte qualquer coisa ao assistent", "Ask assistent anything", "Pregunta lo que quieras a assistent"],
+    ["Nova conversa", "New chat", "Nueva conversación"], ["Pergunte qualquer coisa ao Firework", "Ask Firework anything", "Pregunta lo que quieras a Firework"],
     ["Criar uma imagem", "Create an image", "Crear una imagen"], ["Escrever ou editar", "Write or edit", "Escribir o editar"], ["Pesquisar na web", "Search the web", "Buscar en la web"],
     ["Buscar conversas", "Search chats", "Buscar conversaciones"], ["Buscar em conversas…", "Search in chats…", "Buscar en conversaciones…"],
     ["Nenhuma conversa encontrada.", "No chats found.", "No se encontraron conversaciones."], ["Copiar", "Copy", "Copiar"], ["Copiado", "Copied", "Copiado"],

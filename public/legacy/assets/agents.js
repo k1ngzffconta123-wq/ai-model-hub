@@ -32,7 +32,7 @@
   const get = (id) => list().find((a) => a.id === id) || null;
   const ARM = "M288 212 L323.7 281.6 A43 43 0 0 0 400.1 281.9 L458 171";
 
-  // the assistent logo, only the color changes
+  // the Firework logo, only the color changes
   AS.agentMark = (a, size) => { const s = AS.logoSvg("agent-mark"); s.setAttribute("width", size || 20); s.setAttribute("height", size || 20); s.style.color = (a && a.color) || CORES[0]; return s; };
 
   function assemble(agent, query) {
@@ -51,7 +51,7 @@
   function remove(id) { AS.state.agents = list().filter((x) => x.id !== id); if (AS.state.activeAgent === id) AS.state.activeAgent = null; AS.save(); AS.renderContextChips(); AS.renderQA(); AS.toast(t("Agente excluído.")); AS.emit("agents"); AS.pages.refresh(); }
   function use(id) { const a = get(id); if (!a) return; AS.chat.newChatIn({ agent: id }); AS.toast(t("Conversando com o agente") + ": " + a.name); }
   function importConfig(cfg) { const n = Object.assign(blank(), JSON.parse(JSON.stringify(cfg)), { id: AS.uid(), createdAt: Date.now() }); n.starters = (n.starters || []).concat(["", "", "", ""]).slice(0, 4); n.api = Object.assign({ type: "default", url: "", auth: "" }, n.api && { type: n.api.type || "default", url: n.api.url || "", auth: "" }); n.tools = Object.assign({ web: false, code: false, image: false }, n.tools); list().push(n); AS.save(); AS.emit("agents"); AS.pages.refresh(); return n; }
-  const exportAgent = (a) => { const copy = JSON.parse(JSON.stringify(a)); copy.api.auth = ""; const blob = new Blob([JSON.stringify({ app: "assistent", agents: [copy] }, null, 2)], { type: "application/json" }); const l = el("a", null, { href: URL.createObjectURL(blob), download: a.name.replace(/[^\w-]+/g, "_") + ".agent.json" }); document.body.append(l); l.click(); l.remove(); };
+  const exportAgent = (a) => { const copy = JSON.parse(JSON.stringify(a)); copy.api.auth = ""; const blob = new Blob([JSON.stringify({ app: "Firework", agents: [copy] }, null, 2)], { type: "application/json" }); const l = el("a", null, { href: URL.createObjectURL(blob), download: a.name.replace(/[^\w-]+/g, "_") + ".agent.json" }); document.body.append(l); l.click(); l.remove(); };
 
   // ---------- catalog page ----------
   AS.pages.register("agents", (wrap) => {

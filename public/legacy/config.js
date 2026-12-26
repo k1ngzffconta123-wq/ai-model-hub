@@ -13,7 +13,7 @@
 // Never put provider API keys here: this file is served to every visitor. Keep keys on your server.
 // This contract is defined by this project. It is NOT Overchat's, Meta's or Grok's API.
 window.APP_CONFIG = {
-  appName: "assistent",
+  appName: "Firework",
   version: "1.1.0",
   endpoint: "/api/chat",
   replyField: "reply",
@@ -24,7 +24,8 @@ window.APP_CONFIG = {
   // Sign-in. mode "local": the email only creates a local profile in this browser (no password, no server).
   // endpoint (optional): POST {email, mode}; a JSON {name} reply is used as the display name.
   // providers: URL to redirect to for each social button; leave empty and the button says it is not configured.
-  auth: { mode: "cloud", endpoint: null, providers: { google: "managed", x: "", apple: "", github: "" } },
+  emailCodeEnabled: false, // Enable only after custom auth emails print the code and the sender is verified.
+  auth: { mode: "cloud", endpoint: null, providers: { google: "", x: "", apple: "", github: "" } },
   legal: { terms: "", privacy: "", cookies: "" },
 
   // Analytics -> credits / billing. Nothing here is invented: null means "not configured" and is shown as such.

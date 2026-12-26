@@ -14,7 +14,7 @@
       let annual = false;
       const root = el("div", "pp", { role: "dialog", "aria-label": t("Escolha seu plano") });
       const x = el("button", "gk-x pp__x", { type: "button", "aria-label": t("Fechar") }, [icon("x", 22)]);
-      const brand = el("div", "pp__brand", null, [AS.logoSvg("brand-logo"), el("span", null, null, ["assistent"])]);
+      const brand = el("div", "pp__brand", null, [AS.logoSvg("brand-logo"), el("span", null, null, ["Firework"])]);
       const seg = el("div", "pp__seg", { role: "radiogroup" });
       const bM = el("button", "is-on", { type: "button", role: "radio", "aria-checked": "true" }, [t("Mensal")]), bA = el("button", null, { type: "button", role: "radio", "aria-checked": "false" }, [t("Anual")]);
       seg.append(bM, bA);

@@ -9,11 +9,11 @@
     ["Digite seu e-mail", "Enter your email", "Escribe tu correo"], ["Continuar", "Continue", "Continuar"], ["Já tem uma conta?", "Already have an account?", "¿Ya tienes una cuenta?"], ["Fazer login", "Sign in", "Iniciar sesión"],
     ["Não tem uma conta?", "Don't have an account?", "¿No tienes una cuenta?"], ["Cadastre-se", "Sign up", "Regístrate"], ["Entrar", "Sign in", "Iniciar sesión"],
     ["Ao continuar, você concorda com os", "By continuing, you agree to the", "Al continuar, aceptas los"], ["Termos de Serviço", "Terms of Service", "Términos de servicio"], [", com a", ", the", ", la"],
-    ["Política de Privacidade", "Privacy Policy", "Política de privacidad"], ["e com a", "and the", "y la"], ["Política de Cookies", "Cookie Policy", "Política de cookies"], ["da assistent.", "of assistent.", "de assistent."],
+    ["Política de Privacidade", "Privacy Policy", "Política de privacidad"], ["e com a", "and the", "y la"], ["Política de Cookies", "Cookie Policy", "Política de cookies"], ["da Firework.", "of Firework.", "de Firework."],
     ["Digite um e-mail válido.", "Enter a valid email.", "Escribe un correo válido."], ["Conta local criada neste navegador.", "Local account created in this browser.", "Cuenta local creada en este navegador."],
     ["Login com este provedor não está configurado (config.js → auth.providers).", "Sign-in with this provider is not configured (config.js → auth.providers).", "El inicio de sesión con este proveedor no está configurado (config.js → auth.providers)."],
     ["Entrada local: sem senha, os dados ficam só neste navegador.", "Local sign-in: no password, data stays in this browser.", "Acceso local: sin contraseña, los datos quedan solo en este navegador."],
-    ["Falha no login: ", "Sign-in failed: ", "Error de inicio de sesión: "], ["Você saiu da conta.", "You signed out.", "Cerraste sesión."], ["Fechar", "Close", "Cerrar"], ["Bem-vindo ao assistent", "Welcome to assistent", "Bienvenido a assistent"],
+    ["Falha no login: ", "Sign-in failed: ", "Error de inicio de sesión: "], ["Você saiu da conta.", "You signed out.", "Cerraste sesión."], ["Fechar", "Close", "Cerrar"], ["Bem-vindo ao Firework", "Welcome to Firework", "Bienvenido a Firework"],
     ["Defina as URLs em config.js (legal).", "Set the URLs in config.js (legal).", "Define las URLs en config.js (legal)."], ["Sua conta local foi criada.", "Your local account was created.", "Tu cuenta local fue creada."],
     ["Escolha um modelo, converse e crie agentes. Suas conversas ficam salvas na sua conta.", "Pick a model, chat and create agents. Set the backend in config.js to receive replies.", "Elige un modelo, conversa y crea agentes. Define el backend en config.js para recibir respuestas."],
     ["ajuda você a fazer compras", "helps you shop", "te ayuda a comprar"], ["encontra locais por perto", "finds places nearby", "encuentra lugares cercanos"], ["pesquisa qualquer tópico", "researches any topic", "investiga cualquier tema"],
@@ -38,12 +38,36 @@
       const apply = () => { h2.textContent = m === "signup" ? t("Crie sua conta") : t("Entrar"); swapTxt.nodeValue = (m === "signup" ? t("Já tem uma conta?") : t("Não tem uma conta?")) + " "; swap.textContent = m === "signup" ? t("Fazer login") : t("Cadastre-se"); err.hidden = true; };
       swap.addEventListener("click", (e) => { e.preventDefault(); m = m === "signup" ? "login" : "signup"; apply(); });
       const valid = () => { go.disabled = !EMAIL.test(email.value.trim()); }; email.addEventListener("input", () => { valid(); err.hidden = true; }); valid();
-      providers.forEach((b) => b.addEventListener("click", async (e) => { e.preventDefault(); const name = /Google/.test(b.textContent) ? "google" : /Apple/.test(b.textContent) ? "apple" : /GitHub/.test(b.textContent) ? "github" : "x"; if (name === "google" && window.assistentCloud) { err.hidden = true; b.disabled = true; const failure = await window.assistentCloud.signInGoogle(); if (failure) { err.textContent = t("Falha no login: ") + failure; err.hidden = false; b.disabled = false; } return; } err.textContent = t("Login com este provedor não está configurado (config.js → auth.providers)."); err.hidden = false; }));
-      const submit = async (e) => { e.preventDefault(); err.textContent = "Use o botão Continuar com Google para entrar com segurança."; err.hidden = false; };
-      const form = email.closest("form"); if (form) form.addEventListener("submit", submit); go.addEventListener("click", submit);
-      apply(); AS.translateDom(dlg); email.focus();
+      providers.forEach((b) => { b.disabled = true; b.setAttribute("aria-disabled", "true"); b.append(document.createTextNode(" (indisponível)")); });
+      const privacy = el("p", "gk-note", null, ["A administração pode consultar chats, agentes e consumo. Registramos os acessos por IP. Respostas humanas são identificadas."]);
+      email.closest("form").after(privacy);
+      let sent = false, working = false;
+      const code = el("input", email.className, {type:"text",inputmode:"numeric",autocomplete:"one-time-code","aria-label":"Código de acesso",placeholder:"Digite o código recebido",hidden:"",maxlength:"8"});
+      email.closest("div").after(code);
+      const note = el("p", "gk-note", {role:"status"}); code.after(note);
+      const resend = el("button", "gk-note", {type:"button",hidden:""}, ["Enviar novamente"]); note.after(resend);
+      const update = () => { go.textContent = sent && AS.CFG.emailCodeEnabled ? "Verificar código" : "Enviar link de acesso"; go.disabled = working || (!sent && !EMAIL.test(email.value.trim())) || (sent && AS.CFG.emailCodeEnabled && !/^\d{6,8}$/.test(code.value.trim())); };
+      email.addEventListener("input",update); code.addEventListener("input",update);
+      const submit = async (e) => {
+        e.preventDefault(); if (working || go.disabled || !window.assistentCloud) return;
+        working = true; update(); err.hidden = true;
+        try {
+          const failure = sent && AS.CFG.emailCodeEnabled ? await window.assistentCloud.verifyEmailOtp(email.value.trim(),code.value.trim()) : await window.assistentCloud.sendEmailOtp(email.value.trim());
+          if (failure) { err.textContent=failure; err.hidden=false; return; }
+          if (sent && AS.CFG.emailCodeEnabled) { window.location.reload(); return; }
+          sent=true; email.readOnly=true; code.hidden=!AS.CFG.emailCodeEnabled; resend.hidden=false;
+          note.textContent=AS.CFG.emailCodeEnabled ? "Enviamos um código para seu e-mail. Confira também o spam." : "Enviamos um link para seu e-mail. Código digitável aguarda a configuração do domínio de envio.";
+          if (!AS.CFG.emailCodeEnabled) go.hidden=true; else code.focus();
+        } catch (_) { err.textContent="Não foi possível concluir o acesso. Tente novamente."; err.hidden=false; }
+        finally { working=false; update(); }
+      };
+      resend.addEventListener("click",async e=>{sent=false;go.hidden=false;email.readOnly=false;update();await submit(e);});
+      const form=email.closest("form"); if(form) form.addEventListener("submit",submit);
+      go.addEventListener("click",submit);
+      update();
+      apply(); AS.translateDom(dlg); update(); email.focus();
     },
-    logout() { if (window.assistentCloud) void window.assistentCloud.signOut(); AS.state.user = null; AS.save(); setAuthAttr(); AS.toast(t("Você saiu da conta.")); AS.emit("user"); },
+    async logout() { if (window.assistentCloud) await window.assistentCloud.signOut(); AS.resetAll(); window.location.reload(); },
   };
   const setAuthAttr = () => { root.dataset.auth = AS.state.user ? "in" : "out"; };
 
@@ -89,7 +113,7 @@
     if (!document.getElementById("chat") || !document.getElementById("composer-hero")) { console.error("Page hooks missing: index.html was not built by tools/build_index.py."); return; }
     if (!AS.models.all.length) console.error("MODEL_CATALOG empty or missing.");
     setAuthAttr(); AS.applyAppearance(); AS.initChat(); AS.initSidebar(); heroRoll(); AS.translateDom();
-    if (!AS.state.notifications.length && !AS.state.usage.length) AS.notify(t("Bem-vindo ao assistent"), t("Escolha um modelo, converse e crie agentes. Suas conversas ficam salvas na sua conta."));
+    if (!AS.state.notifications.length && !AS.state.usage.length) AS.notify(t("Bem-vindo ao Firework"), t("Escolha um modelo, converse e crie agentes. Suas conversas ficam salvas na sua conta."));
     AS.on("lang", () => { AS.translateDom(); AS.renderChips(); });
     AS.on("usage", () => { const u = AS.state.usage; const plan = AS.plan(); void plan; void u; });
   }

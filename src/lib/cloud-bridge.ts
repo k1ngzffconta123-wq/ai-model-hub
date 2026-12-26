@@ -1,4 +1,3 @@
-import { lovable } from "@/integrations/lovable";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 import type {
@@ -151,13 +150,14 @@ async function persist(state: LegacyState): Promise<void> {
   for (const chat of state.chats) {
     const conversationId = conversationIds.get(chat.id);
     if (!conversationId) continue;
-    const fingerprint = JSON.stringify(chat.messages);
+    const ownMessages = chat.messages.filter(message => !(message.meta && typeof message.meta === "object" && !Array.isArray(message.meta) && message.meta["adminReplyId"]));
+    const fingerprint = JSON.stringify(ownMessages);
     if (messageFingerprints.get(chat.id) === fingerprint) continue;
     const removeResult = await supabase.from("messages").delete().eq("conversation_id", conversationId).eq("user_id", userId);
     if (removeResult.error) throw removeResult.error;
-    if (chat.messages.length) {
+    if (ownMessages.length) {
       const insertResult = await supabase.from("messages").insert(
-        chat.messages.map((message, position) => ({
+        ownMessages.map((message, position) => ({
           conversation_id: conversationId,
           user_id: userId,
           position,
@@ -205,9 +205,18 @@ async function hydrate(localState: LegacyState): Promise<LegacyState | null> {
   if (error || !data.user) {
     currentUser = null;
     hydrated = false;
-    return { ...localState, user: null };
+    return { ...localState, user: null, chats: [], agents: [], projects: [], usage: [], activeChat: null };
   }
   currentUser = data.user;
+  const session = await supabase.auth.getSession();
+  if (session.data.session) {
+    const access = await fetch("/api/access", { method:"POST", headers:{Authorization:`Bearer ${session.data.session.access_token}`} });
+    if (!access.ok) window.dispatchEvent(new CustomEvent("assistent-cloud-error"));
+  }
+  const subscription = await supabase.from("user_subscriptions").select("plan_id").eq("user_id",data.user.id).maybeSingle();
+  if (subscription.error) throw subscription.error;
+  localState = { ...localState, settings: { ...localState.settings, plan:subscription.data?.plan_id ?? "free" } };
+  if (localState.user?.email !== data.user.email) localState = { ...localState, chats:[],agents:[],projects:[],usage:[],activeChat:null,activeAgent:null,activeProject:null };
 
   const [profileResult, projectResult, agentResult, chatResult, usageResult] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", data.user.id).maybeSingle(),
@@ -252,6 +261,8 @@ async function hydrate(localState: LegacyState): Promise<LegacyState | null> {
     createdAt: time(row.created_at),
     updatedAt: time(row.updated_at),
   }));
+  const adminReplies = await supabase.from("admin_replies").select("id,conversation_id,content,created_at").eq("user_id",data.user.id).order("created_at");
+  if (adminReplies.error) throw adminReplies.error;
   const chats: LegacyChat[] = chatResult.data.map((row) => {
     const messages = [...row.messages].sort((a, b) => a.position - b.position).map((message) => ({
       role: message.role,
@@ -270,7 +281,7 @@ async function hydrate(localState: LegacyState): Promise<LegacyState | null> {
       agentId: row.agent_external_id,
       agentName: row.agent_name,
       projectId: row.project_external_id,
-      messages,
+      messages: [...messages, ...adminReplies.data.filter(r=>r.conversation_id===row.id).map(r=>({role:"assistant",content:r.content,model:"Administração · resposta humana",meta:{adminReplyId:r.id}}))],
     };
   });
   const usage: LegacyUsage[] = usageResult.data.map((row) => ({
@@ -288,7 +299,7 @@ async function hydrate(localState: LegacyState): Promise<LegacyState | null> {
     est: row.estimated,
     ...(row.latency_ms == null ? {} : { ms: row.latency_ms }),
   }));
-  const settings = (preferences["settings"] as LegacySettings | undefined) ?? localState.settings;
+  const settings = { ...((preferences["settings"] as LegacySettings | undefined) ?? localState.settings), plan:subscription.data?.plan_id ?? "free" };
   const activeChat = typeof preferences["activeChat"] === "string" ? preferences["activeChat"] : null;
   const activeAgent = typeof preferences["activeAgent"] === "string" ? preferences["activeAgent"] : null;
   const activeProject = typeof preferences["activeProject"] === "string" ? preferences["activeProject"] : null;
@@ -320,12 +331,13 @@ function scheduleSave(state: LegacyState): void {
   }, 700);
 }
 
-async function signInGoogle(): Promise<string | null> {
-  const result = await lovable.auth.signInWithOAuth("google", {
-    redirect_uri: window.location.origin,
-    extraParams: { prompt: "select_account" },
-  });
-  return result.error ? result.error.message : null;
+async function sendEmailOtp(email: string): Promise<string | null> {
+  const result = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo:window.location.origin, shouldCreateUser:true } });
+  return result.error ? "Não foi possível enviar o acesso. Verifique o e-mail e tente novamente. " + (result.error.status === 429 ? "Aguarde antes de reenviar." : "") : null;
+}
+async function verifyEmailOtp(email: string, code: string): Promise<string | null> {
+  const result = await supabase.auth.verifyOtp({email,token:code,type:"email"});
+  return result.error ? "Código inválido ou expirado. Solicite um novo código." : null;
 }
 
 const bridge: CloudBridge = {
@@ -335,8 +347,33 @@ const bridge: CloudBridge = {
     const { data } = await supabase.auth.getSession();
     return data.session?.access_token ?? null;
   },
-  signInGoogle,
+  sendEmailOtp,
+  verifyEmailOtp,
+  async isAdmin() {
+    const user = await supabase.auth.getUser();
+    if (!user.data.user) return false;
+    const result = await supabase.rpc("has_role",{_user_id:user.data.user.id,_role:"admin"});
+    return !result.error && result.data;
+  },
+  async refreshReplies() {
+    if (!currentUser) return;
+    const host = window as Window & { AS?: {state:LegacyState;chat:{renderThread:()=>void};toast:(text:string)=>void} };
+    const assistant = host.AS;
+    if (!assistant) return;
+    const result = await supabase.from("conversations").select("id,external_id").eq("user_id",currentUser.id);
+    const replies = await supabase.from("admin_replies").select("id,conversation_id,content").eq("user_id",currentUser.id).order("created_at");
+    if (result.error || replies.error) throw new Error("Não foi possível atualizar as respostas.");
+    for (const chat of assistant.state.chats) {
+      const id = result.data.find(r=>r.external_id===chat.id)?.id;
+      chat.messages = chat.messages.filter(m=>!(m.meta && typeof m.meta==="object" && !Array.isArray(m.meta) && m.meta["adminReplyId"]));
+      chat.messages.push(...replies.data.filter(r=>r.conversation_id===id).map(r=>({role:"assistant",content:r.content,model:"Administração · resposta humana",meta:{adminReplyId:r.id}})));
+    }
+    assistant.chat.renderThread();
+    assistant.toast("Respostas administrativas atualizadas.");
+  },
   async signOut() {
+    if (saveTimer) clearTimeout(saveTimer);
+    await saveQueue;
     currentUser = null;
     hydrated = false;
     messageFingerprints.clear();

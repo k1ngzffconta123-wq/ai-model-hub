@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type { CloudBridge, LegacyState } from "@/lib/legacy-types";
 
@@ -40,6 +41,8 @@ function loadScript(src: string): Promise<void> {
 
 export function LegacyAssistant() {
   const host = useRef<HTMLDivElement>(null);
+  const [admin, setAdmin] = useState(false);
+  const [signedIn,setSignedIn] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -62,6 +65,8 @@ export function LegacyAssistant() {
       if (cloud && assistant) {
         const cloudState = await cloud.hydrate(assistant.state);
         if (cloudState) assistant.state = cloudState;
+        setSignedIn(Boolean(cloudState?.user));
+        setAdmin(await cloud.isAdmin());
       }
       if (cancelled) return;
       await loadScript("/legacy/assets/app.js");
@@ -81,8 +86,11 @@ export function LegacyAssistant() {
   }, []);
 
   return (
+    <>
+    {signedIn && <div className="firework-tools">{admin && <Link to="/admin">Painel administrativo</Link>}<button onClick={() => { void (window as LegacyWindow).assistentCloud?.refreshReplies().catch(() => (window as LegacyWindow).AS?.toast("Não foi possível atualizar as respostas.")); }}>Atualizar respostas</button></div>}
     <div ref={host} className="legacy-host" data-testid="assistent-app">
-      <div className="legacy-loading" role="status">{error ?? "Carregando assistent…"}</div>
+      <div className="legacy-loading" role="status">{error ?? "Carregando Firework…"}</div>
     </div>
+    </>
   );
 }
