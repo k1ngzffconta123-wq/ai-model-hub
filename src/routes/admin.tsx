@@ -25,7 +25,7 @@ function Admin() {
   const [reply,setReply] = useState("");
   const scope = search.scope ?? "users";
   const page = Math.max(0,Math.floor(search.page ?? 0));
-  async function api(params: {scope?:string;page?:number;target?:string}, body?:unknown) {
+  async function api(params: {scope?:string | undefined;page?:number | undefined;target?:string | undefined}, body?:unknown) {
     const session = await supabase.auth.getSession();
     if (!session.data.session) throw new Error("Entre com seu e-mail no Firework antes de abrir o painel.");
     const query = new URLSearchParams({scope:params.scope??"users",page:String(params.page??0),...(params.target?{target:params.target}:{})});
@@ -34,7 +34,7 @@ function Admin() {
     if(!res.ok) throw new Error(data.error ?? "Não foi possível concluir a operação.");
     return data;
   }
-  async function load(params: {scope?:string;page?:number;target?:string}=search) {
+  async function load(params: {scope?:string | undefined;page?:number | undefined;target?:string | undefined}=search) {
     setLoading(true);setError("");setPanel(null);
     try { const result = await api(params);setPanel(result); if(result.instructions!==undefined) setInstructions(result.instructions);await navigate({to:"/admin",search:params}); }
     catch(e){setError(e instanceof Error?e.message:"Falha ao carregar o painel.");}
@@ -57,7 +57,7 @@ function Admin() {
       <div className="fw-admin-section"><h2>{scope==="messages"?"Histórico da conversa":tabs.find(t=>t[0]===scope)?.[1]}</h2><span>{panel.count} registros {search.target && "· filtro por usuário ou conversa"}</span>{search.target&&<Button variant="outline" disabled={loading} onClick={()=>void load({scope:scope==="messages"?"chats":scope,page:0})}>Remover filtro</Button>}</div>
       {scope==="users" && <section className="fw-admin-instructions"><h2>Instruções globais</h2><p>Aplicadas pelo Firework a todas as novas solicitações de IA, inclusive de agentes.</p><textarea aria-label="Instruções globais" value={instructions} maxLength={20000} onChange={e=>setInstructions(e.target.value)} rows={4}/><Button disabled={loading} onClick={()=>void save({action:"instructions",value:instructions})}>Salvar instruções globais</Button></section>}
       <div className="fw-admin-grid">{panel.rows.map(row=><article key={text(row,"id")} className="fw-admin-card">
-        {scope==="users" ? <><h3>{text(row,"display_name")}</h3><p>{text(row,"email")}</p><p>Plano: <strong>{text(row,"plan")}</strong></p><div className="fw-admin-metrics">{Object.entries((row["usage"] ?? {}) as Row).filter(([key])=>key!=="user_id").map(([key,value])=><span key={key}>{key==="requests"?"Solicitações":key==="input_tokens"?"Tokens de entrada":"Tokens de saída"}<strong>{String(value)}</strong></span>)}</div><div className="fw-admin-actions">{[["free","Gratuito"],["plus","Plus"],["premium","Premium"]].map(([id,label])=><Button key={id} variant="outline" disabled={loading} onClick={()=>void save({action:"plan",target:row["id"],value:id})}>Dar {label}</Button>)}</div><div className="fw-admin-actions">{tabs.filter(t=>["chats","agents","logins","usage"].includes(t[0]??"")).map(([id,label])=><Button variant="ghost" key={id} disabled={loading} onClick={()=>void load({scope:id??"chats",page:0,target:text(row,"id")})}>{label}</Button>)}</div></>
+        {scope==="users" ? <><h3>{text(row,"display_name")}</h3><p>{text(row,"email")}</p><p>Plano: <strong>{({free:"Gratuito",plus:"Plus",premium:"Premium"} as Record<string,string>)[text(row,"plan")] ?? text(row,"plan")}</strong></p><div className="fw-admin-metrics">{Object.entries((row["usage"] ?? {}) as Row).filter(([key])=>key!=="user_id").map(([key,value])=><span key={key}>{key==="requests"?"Solicitações":key==="input_tokens"?"Tokens de entrada":"Tokens de saída"}<strong>{String(value)}</strong></span>)}</div><div className="fw-admin-actions">{[["free","Gratuito"],["plus","Plus"],["premium","Premium"]].map(([id,label])=><Button key={id} variant="outline" disabled={loading} onClick={()=>void save({action:"plan",target:row["id"],value:id})}>Dar {label}</Button>)}</div><div className="fw-admin-actions">{tabs.filter(t=>["chats","agents","logins","usage"].includes(t[0]??"")).map(([id,label])=><Button variant="ghost" key={id} disabled={loading} onClick={()=>void load({scope:id??"chats",page:0,target:text(row,"id")})}>{label}</Button>)}</div></>
         : scope==="chats" ? <><h3>{text(row,"title")}</h3><p>Modelo: {text(row,"model_name")}</p><p>Usuário: {text(row,"user_id")}</p><small>{date(row)}</small><Button disabled={loading} onClick={()=>void load({scope:"messages",target:text(row,"id"),page:0})}>Abrir chat</Button></>
         : scope==="agents" ? <><h3>{text(row,"name")}</h3><p>Usuário: {text(row,"user_id")}</p><details><summary>Ver instruções e configuração</summary><pre>{JSON.stringify(row["configuration"],null,2)}</pre></details></>
         : scope==="logins" ? <><h3>IP: {row["ip_address"]?text(row,"ip_address"):"Não informado pelo servidor"}</h3><p>Usuário: {text(row,"user_id")}</p><p>{date(row)}</p><small>{text(row,"user_agent")}</small></>

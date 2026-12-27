@@ -108,7 +108,7 @@
       bill.append(AS.pg.btn(t("Gerenciar plano"), "card", () => AS.pricing.open("analytics"), true)); body.append(card(t("Cobrança (billing)"), bill));
       // all user info
       const sd = AS.state, uu = sd.user, last = u.length ? Math.max(...u.map((x) => x.ts)) : 0; let streak = 0; const act = new Set(sd.usage.map((x) => sod(x.ts))); for (let d = sod(Date.now()); act.has(d); d -= DAY) streak++;
-      let ls = 0; try { ls = (localStorage.getItem("Firework.v1") || "").length * 2; } catch (_) { /* ignore */ }
+      let ls = 0; try { ls = (localStorage.getItem("assistent.v1") || "").length * 2; } catch (_) { /* ignore */ }
       const rows = [[t("Nome"), uu ? uu.name : t("Visitante")], [t("E-mail"), uu ? uu.email : "—"], [t("Idioma"), AS.langInfo().name], [t("Tema"), sd.settings.theme], [t("Zoom"), sd.settings.zoom + "%"], [t("Plano atual"), plan.name], [t("Primeiro uso"), AS.fmtDate(sd.createdAt)], [t("Última atividade"), last ? AS.fmtDate(last) : "—"], [t("Sequência (dias seguidos)"), String(streak)], [t("Armazenamento local"), AS.fmtBytes(ls)], [t("Biblioteca (IndexedDB)"), AS.fmtBytes(libBytes)]];
       body.append(card(t("Seus dados"), el("div", "an__kvs", null, rows.map(([a, b]) => el("div", "an__kvr", null, [el("span", null, null, [a]), el("b", null, null, [String(b)])])))));
       if (estAny) body.append(el("p", "pg__note", null, [t("Tokens marcados com ≈ são estimados (caracteres ÷ 4) quando o backend não informa usage.")]));

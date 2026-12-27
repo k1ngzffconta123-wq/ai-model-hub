@@ -68,7 +68,7 @@ async function persist(state: LegacyState): Promise<void> {
   const projectIds = state.projects.map((project) => project.id);
   const projectDelete = supabase.from("projects").delete().eq("user_id", userId);
   const projectDeleteResult = projectIds.length
-    ? await projectDelete.not("external_id", "in", projectIds)
+    ? await projectDelete.not("external_id", "in", `(${projectIds.join(",")})`)
     : await projectDelete;
   if (projectDeleteResult.error) throw projectDeleteResult.error;
   if (state.projects.length) {
