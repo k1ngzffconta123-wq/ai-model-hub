@@ -332,7 +332,8 @@ function scheduleSave(state: LegacyState): void {
 }
 
 async function sendEmailOtp(email: string): Promise<string | null> {
-  const result = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo:window.location.origin, shouldCreateUser:true } });
+  // Let Cloud Auth use its managed Site URL (the published app), not the preview origin.
+  const result = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser:true } });
   return result.error ? "Não foi possível enviar o acesso. Verifique o e-mail e tente novamente. " + (result.error.status === 429 ? "Aguarde antes de reenviar." : "") : null;
 }
 async function verifyEmailOtp(email: string, code: string): Promise<string | null> {
