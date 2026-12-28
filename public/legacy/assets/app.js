@@ -44,7 +44,7 @@
       let sent = false, working = false;
       const code = el("input", email.className, {type:"text",inputmode:"numeric",autocomplete:"one-time-code","aria-label":"Código de acesso",placeholder:"Digite o código recebido",hidden:"",maxlength:"8"});
       email.closest("div").after(code);
-      const note = el("p", "gk-note", {role:"status"}); code.after(note);
+      const note = el("p", "gk-note", {role:"status"}, [AS.CFG.emailCodeEnabled ? "Digite seu e-mail para receber um código de acesso." : "Digite seu e-mail para receber um link de acesso. Não precisa de senha."]); code.after(note);
       const resend = el("button", "gk-note", {type:"button",hidden:""}, ["Enviar novamente"]); note.after(resend);
       const update = () => { go.textContent = sent && AS.CFG.emailCodeEnabled ? "Verificar código" : "Enviar link de acesso"; go.disabled = working || (!sent && !EMAIL.test(email.value.trim())) || (sent && AS.CFG.emailCodeEnabled && !/^\d{6,8}$/.test(code.value.trim())); };
       email.addEventListener("input",update); code.addEventListener("input",update);
@@ -56,7 +56,7 @@
           if (failure) { err.textContent=failure; err.hidden=false; return; }
           if (sent && AS.CFG.emailCodeEnabled) { window.location.reload(); return; }
           sent=true; email.readOnly=true; code.hidden=!AS.CFG.emailCodeEnabled; resend.hidden=false;
-          note.textContent=AS.CFG.emailCodeEnabled ? "Enviamos um código para seu e-mail. Confira também o spam." : "Enviamos um link para seu e-mail. Código digitável aguarda a configuração do domínio de envio.";
+          note.textContent=AS.CFG.emailCodeEnabled ? "Enviamos um código para seu e-mail. Confira também o spam." : "Solicitação enviada. Abra o link recebido no seu e-mail para entrar. Confira também o spam.";
           if (!AS.CFG.emailCodeEnabled) go.hidden=true; else code.focus();
         } catch (_) { err.textContent="Não foi possível concluir o acesso. Tente novamente."; err.hidden=false; }
         finally { working=false; update(); }
