@@ -15,7 +15,7 @@
     ["Entrada local: sem senha, os dados ficam só neste navegador.", "Local sign-in: no password, data stays in this browser.", "Acceso local: sin contraseña, los datos quedan solo en este navegador."],
     ["Falha no login: ", "Sign-in failed: ", "Error de inicio de sesión: "], ["Você saiu da conta.", "You signed out.", "Cerraste sesión."], ["Fechar", "Close", "Cerrar"], ["Bem-vindo ao Firework", "Welcome to Firework", "Bienvenido a Firework"],
     ["Defina as URLs em config.js (legal).", "Set the URLs in config.js (legal).", "Define las URLs en config.js (legal)."], ["Sua conta local foi criada.", "Your local account was created.", "Tu cuenta local fue creada."],
-    ["Escolha um modelo, converse e crie agentes. Suas conversas ficam salvas na sua conta.", "Pick a model, chat and create agents. Set the backend in config.js to receive replies.", "Elige un modelo, conversa y crea agentes. Define el backend en config.js para recibir respuestas."],
+    ["Escolha um modelo, converse e crie agentes. Suas conversas ficam salvas neste navegador.", "Pick a model, chat and create agents. Set the backend in config.js to receive replies.", "Elige un modelo, conversa y crea agentes. Define el backend en config.js para recibir respuestas."],
     ["ajuda você a fazer compras", "helps you shop", "te ayuda a comprar"], ["encontra locais por perto", "finds places nearby", "encuentra lugares cercanos"], ["pesquisa qualquer tópico", "researches any topic", "investiga cualquier tema"],
     ["ajuda a expandir sua empresa", "helps grow your business", "ayuda a hacer crecer tu empresa"], ["cria e edita imagens", "creates and edits images", "crea y edita imágenes"],
   ]);
@@ -113,7 +113,7 @@
     if (!document.getElementById("chat") || !document.getElementById("composer-hero")) { console.error("Page hooks missing: index.html was not built by tools/build_index.py."); return; }
     if (!AS.models.all.length) console.error("MODEL_CATALOG empty or missing.");
     setAuthAttr(); AS.applyAppearance(); AS.initChat(); AS.initSidebar(); heroRoll(); AS.translateDom();
-    if (!AS.state.notifications.length && !AS.state.usage.length) AS.notify(t("Bem-vindo ao Firework"), t("Escolha um modelo, converse e crie agentes. Suas conversas ficam salvas na sua conta."));
+    if (!AS.state.notifications.length && !AS.state.usage.length) AS.notify(t("Bem-vindo ao Firework"), t("Escolha um modelo, converse e crie agentes. Suas conversas ficam salvas neste navegador."));
     AS.on("lang", () => { AS.translateDom(); AS.renderChips(); });
     AS.on("usage", () => { const u = AS.state.usage; const plan = AS.plan(); void plan; void u; });
   }

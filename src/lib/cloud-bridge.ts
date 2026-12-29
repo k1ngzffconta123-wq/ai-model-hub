@@ -205,7 +205,8 @@ async function hydrate(localState: LegacyState): Promise<LegacyState | null> {
   if (error || !data.user) {
     currentUser = null;
     hydrated = false;
-    return { ...localState, user: null, chats: [], agents: [], projects: [], usage: [], activeChat: null };
+    // Shared-password access has no account: keep this browser's data and unlock every mode.
+    return { ...localState, user: null, settings: { ...localState.settings, plan: "premium" } };
   }
   currentUser = data.user;
   const session = await supabase.auth.getSession();

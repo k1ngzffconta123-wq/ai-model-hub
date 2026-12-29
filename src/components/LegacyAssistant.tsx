@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type { CloudBridge, LegacyState } from "@/lib/legacy-types";
+import { lockSite } from "@/lib/gate.functions";
 
 const scripts = [
   "models.js",
@@ -79,7 +80,13 @@ export function LegacyAssistant() {
     });
     const onCloudError = () => legacyWindow.AS?.toast("Não foi possível sincronizar agora. Seus dados locais foram preservados; tente novamente.");
     window.addEventListener("assistent-cloud-error", onCloudError);
+    const onLocked = () => window.location.reload();
+    const onLock = () => { void lockSite().finally(onLocked); };
+    window.addEventListener("firework-locked", onLocked);
+    window.addEventListener("firework-lock", onLock);
     return () => {
+      window.removeEventListener("firework-locked", onLocked);
+      window.removeEventListener("firework-lock", onLock);
       cancelled = true;
       window.removeEventListener("assistent-cloud-error", onCloudError);
     };

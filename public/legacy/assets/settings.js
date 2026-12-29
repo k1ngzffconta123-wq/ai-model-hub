@@ -115,10 +115,10 @@
     conta() {
       const u = AS.state.user, a = S.tplAcct.cloneNode(true);
       const sp = a.querySelectorAll("[data-settings-row-text] > span");
-      sp[0].textContent = u ? u.name : t("Visitante"); sp[0].setAttribute("data-bind", "name"); sp[1].textContent = u ? u.email : t("Sem conta conectada"); sp[1].setAttribute("data-bind", "email");
+      sp[0].textContent = u ? u.name : t("Visitante"); sp[0].setAttribute("data-bind", "name"); sp[1].textContent = u ? u.email : "Acesso por senha"; sp[1].setAttribute("data-bind", "email");
       const txtBox = a.querySelector("[data-settings-row-text]"); const av = txtBox && txtBox.previousElementSibling; const letter = ((u ? u.name : "V").trim()[0] || "V").toUpperCase();
       if (av) { av.replaceChildren(el("span", "gk-initial", null, [letter])); av.classList.add("gk-av"); }
-      const ctl = a.querySelector("[data-settings-row] > div:last-child") || a.lastElementChild; ctl.replaceChildren(btn(u ? "Sair" : "Entrar", () => { if (u) { AS.auth.logout(); S && show("conta"); } else { S.layer.close(); AS.auth.open("login"); } }));
+      const ctl = a.querySelector("[data-settings-row] > div:last-child") || a.lastElementChild; ctl.replaceChildren(btn(u ? "Sair" : "Bloquear", () => { if (u) { AS.auth.logout(); S && show("conta"); } else { S.layer.close(); window.dispatchEvent(new CustomEvent("firework-lock")); } }));
       const plan = AS.CFG.plans.find((p) => p.id === (cfg.plan || "free")) || { name: "Gratuito" };
       return [section("Conta", [a]), section("Plano atual", [row("Plano atual", null, el("span", "gk-val", null, [plan.name])), row("Ver planos", null, btn("Ver planos", () => { S.layer.close(); AS.pricing.open("settings"); }))]),
         section("Este navegador", [row("Dados salvos localmente", "Conversas, agentes e preferências ficam neste navegador.", el("span"))])];

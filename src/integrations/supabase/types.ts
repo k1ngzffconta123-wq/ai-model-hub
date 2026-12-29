@@ -147,7 +147,7 @@ export type Database = {
           output_tokens: number
           provider_model: string
           selected_model: string
-          user_id: string
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -157,7 +157,7 @@ export type Database = {
           output_tokens?: number
           provider_model: string
           selected_model: string
-          user_id: string
+          user_id?: string | null
         }
         Update: {
           created_at?: string
@@ -166,7 +166,7 @@ export type Database = {
           output_tokens?: number
           provider_model?: string
           selected_model?: string
-          user_id?: string
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -415,6 +415,25 @@ export type Database = {
           },
         ]
       }
+      sign_in_attempts: {
+        Row: {
+          attempts: number
+          key: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts: number
+          key: string
+          window_start?: string
+        }
+        Update: {
+          attempts?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
       usage_events: {
         Row: {
           agent_external_id: string | null
@@ -574,6 +593,11 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      return_sign_in_attempt: { Args: { _key: string }; Returns: undefined }
+      take_sign_in_attempt: {
+        Args: { _key: string; _limit: number; _window: string }
         Returns: boolean
       }
     }

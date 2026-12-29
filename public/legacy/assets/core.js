@@ -264,9 +264,8 @@
       if (typeof temperature === "number") body.temperature = temperature;
       if (tools && tools.length) body.tools = tools;
       const accessToken = window.assistentCloud ? await window.assistentCloud.getAccessToken() : "";
-      if (!accessToken) { if (AS.auth) AS.auth.open("login"); throw new Error("Entre com seu e-mail para conversar e salvar seu histórico na nuvem."); }
-      const res = await fetch(ep, { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Authorization: "Bearer " + accessToken }, AS.CFG.headers), body: JSON.stringify(body), signal: ctrl.signal });
-      if (!res.ok) { let message = "HTTP " + res.status; try { const failure = await res.json(); message = (failure.error && failure.error.message) || failure.error || failure.message || message; } catch (_) {} if (res.status === 401 && AS.auth) AS.auth.open("login"); throw new Error(message); }
+      const res = await fetch(ep, { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, accessToken ? { Authorization: "Bearer " + accessToken } : {}, AS.CFG.headers), credentials: "same-origin", body: JSON.stringify(body), signal: ctrl.signal });
+      if (!res.ok) { let message = "HTTP " + res.status; try { const failure = await res.json(); message = (failure.error && failure.error.message) || failure.error || failure.message || message; } catch (_) {} if (res.status === 401) window.dispatchEvent(new CustomEvent("firework-locked")); throw new Error(message); }
       const d = await res.json(); const text = AS.extractReply(d);
       if (!text) throw new Error("A resposta não trouxe texto (campo \"" + AS.CFG.replyField + "\", text, choices[0].message.content ou content[0].text).");
       return { text, raw: d, ms: Date.now() - t0, usage: AS.extractUsage(d), steps: normSteps(d), sources: normSources(d), images: normImages(d) };
