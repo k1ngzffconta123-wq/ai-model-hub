@@ -42,7 +42,6 @@ function Index() {
 }
 
 function Unlock() {
-  const router = useRouter();
   const unlock = useServerFn(unlockSite);
   const [error, setError] = useState("");
   const [working, setWorking] = useState(false);
@@ -54,7 +53,8 @@ function Unlock() {
     setError("");
     try {
       const result = await unlock({ data: { password } });
-      if (result.ok) await router.invalidate();
+      // The imported assistant boots once per page load, so open it with a fresh load.
+      if (result.ok) window.location.reload();
       else setError(result.message);
     } catch {
       setError("Não foi possível verificar a senha. Tente de novo.");

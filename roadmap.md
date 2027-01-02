@@ -5,4 +5,5 @@
 - [x] Restringir administração à conta verificada e registrar acessos e consumo.
 - [x] Disponibilizar históricos, agentes, planos, instruções globais e respostas administrativas identificadas.
 - [x] Verificar permissões, testes, resposta real de IA, planos e mensagens administrativas no navegador.
-- [ ] Confirmar recebimento do link e entrada completa na caixa de e-mail do proprietário; aguarda teste dele.
+- [x] Trocar o login por conta por uma senha única, com chat liberado e testado no navegador.
+- [ ] Painel administrativo: hoje só abre com conta; aguarda o proprietário decidir se quer uma senha própria de administrador.

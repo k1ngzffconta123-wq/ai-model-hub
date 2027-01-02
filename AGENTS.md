@@ -34,4 +34,4 @@ use the editor.
 - Send all assistant inference through `/api/chat`; the server authenticates the user and maps every catalog selection to the configured provider model.
 
 - Administrative writes use the role-checked firework_admin_action RPC; human replies remain separate from assistant-generated messages to preserve attribution and avoid legacy sync overwrites.
-- Email code entry is enabled only after custom auth templates and a verified sending domain are ready; never generate app-owned OTPs.
+- Access is a shared-password gate (`src/lib/gate.server.ts`, encrypted session cookie); `/api/chat` checks the gate itself and treats a Supabase account as optional attribution, because the owner dropped account sign-in.

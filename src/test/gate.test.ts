@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 vi.mock("@tanstack/react-start/server", () => ({ useSession: vi.fn(), getRequestHeader: vi.fn() }));
 import { expectedPasswordHash, passwordMatches } from "@/lib/gate.server";
